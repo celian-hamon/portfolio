@@ -609,6 +609,7 @@ html:not(.is-h) .job::before { top: calc(8 * var(--k)); left: calc(-22 * var(--k
 html:not(.is-h) .job-years { font-size: clamp(calc(30 * var(--k)), 8vw, calc(52 * var(--k))); }
 html:not(.is-h) .skill-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(180 * var(--k)), 1fr)); gap: 6vh 6vw; padding: 0 var(--pad) 6vh; }
 html:not(.is-h) .group { width: auto; }
+html:not(.is-h) .skills { display: flow-root; } /* keeps the card's bottom margin inside the panel */
 html:not(.is-h) .edu-card { width: auto; margin: 0 var(--pad) 12vh; padding: 0 calc(24 * var(--k)) calc(28 * var(--k)); }
 html:not(.is-h) .textile-edge::before { margin: 0 calc(-24 * var(--k)) calc(24 * var(--k)); }
 html:not(.is-h) .contact-table { padding: 0 var(--pad) 8vh; }
