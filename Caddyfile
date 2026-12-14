@@ -1,0 +1,24 @@
+# Runs inside the portfolio container. The public Caddyfile (domains, HTTPS, security
+# headers) is the one in the E-J-success repository.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	# style.css?v=6 and main.js?v=5 can be cached for good: the number changes with the file.
+	# Everything else is revalidated on each visit.
+	@versioned {
+		path /css/* /js/*
+		query v=*
+		file
+	}
+	header @versioned Cache-Control "public, max-age=31536000, immutable"
+	header ?Cache-Control "no-cache"
+
+	file_server
+}

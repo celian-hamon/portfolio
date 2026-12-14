@@ -1,0 +1,6 @@
+.git
+.gitattributes
+.claude
+Dockerfile
+docker-compose*.yml
+.dockerignore

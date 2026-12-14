@@ -1,0 +1,17 @@
+# The portfolio container. It publishes no port: the Caddy of the E-J-success stack owns
+# 80/443 and reaches this one as portfolio:8080 over the shared "edge" network.
+#
+#   docker network create edge      # once per server
+#   docker compose up -d --build
+
+services:
+  portfolio:
+    build: .
+    image: portfolio:latest
+    restart: unless-stopped
+    networks:
+      - edge
+
+networks:
+  edge:
+    external: true
