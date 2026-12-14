@@ -4,6 +4,11 @@
 	admin off
 	auto_https off
 	persist_config off
+
+	# Keep the visitor's address and "https" as passed on by the public Caddy.
+	servers {
+		trusted_proxies static private_ranges
+	}
 }
 
 :8080 {
@@ -19,6 +24,10 @@
 	}
 	header @versioned Cache-Control "public, max-age=31536000, immutable"
 	header ?Cache-Control "no-cache"
+
+	# Analytics dashboard and tracker (the goatcounter service in docker-compose.yml).
+	@stats path /stats /stats/*
+	reverse_proxy @stats goatcounter:8080
 
 	file_server
 }

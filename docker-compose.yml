@@ -1,7 +1,12 @@
-# The portfolio container. It publishes no port: the Caddy of the E-J-success stack owns
-# 80/443 and reaches this one as portfolio:8080 over the shared "edge" network.
+# The portfolio and its analytics page. Neither publishes a port: the Caddy of the
+# E-J-success stack owns 80/443 and reaches the site as portfolio:8080 over the shared
+# "edge" network. Analytics (GoatCounter) is only reachable through the portfolio, at /stats.
 #
 #   docker network create edge      # once per server
+#
+#   # Once, before the first start: creates your analytics login, asks for a password.
+#   docker compose run --rm goatcounter db create site -createdb -vhost=celianhamon.fr -user.email=YOU@EXAMPLE.COM
+#
 #   docker compose up -d --build
 
 services:
@@ -10,7 +15,22 @@ services:
     image: portfolio:latest
     restart: unless-stopped
     networks:
+      - default
       - edge
+
+  goatcounter:
+    image: arp242/goatcounter:2.7
+    restart: unless-stopped
+    command: ["serve", "-automigrate", "-base-path=/stats"]
+    volumes:
+      - goatcounter-data:/home/goatcounter/goatcounter-data
+    # Not on "edge": it has no business talking to the other stack.
+    networks:
+      - default
+
+volumes:
+  # One SQLite file with the statistics and the login.
+  goatcounter-data:
 
 networks:
   edge:

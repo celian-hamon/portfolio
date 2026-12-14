@@ -245,13 +245,15 @@
     }
   });
 
-  // Sideways trackpad swipes and shift+wheel move the page too.
+  // Sideways trackpad swipes and shift+wheel move the page too. Claiming the event stops
+  // macOS browsers from also reading the swipe as back/forward, hence the non-passive listener.
   window.addEventListener('wheel', (e) => {
     if (!horizontal || menuOpen) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      if (e.cancelable) e.preventDefault();
       window.scrollBy(0, e.deltaX * (e.deltaMode === 1 ? 16 : 1));
     }
-  }, { passive: true });
+  }, { passive: false });
 
   window.addEventListener('keydown', (e) => {
     if (menuOpen) {

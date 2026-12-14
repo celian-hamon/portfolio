@@ -47,10 +47,14 @@
 
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  overscroll-behavior-x: none; /* a sideways swipe must not trigger the browser's back/forward */
+}
 body {
   margin: 0;
-  background: var(--light);
+  /* Shown behind the page when Safari bounces past an end: same as the first and last panels. */
+  background: var(--dark);
   color: var(--ink);
   font: 400 var(--body)/1.6 var(--f-sans);
   -webkit-font-smoothing: antialiased;
@@ -209,7 +213,7 @@ html:not(.is-h) .hud { display: none; }
 
 /* ---------- 5. Horizontal track ---------- */
 .panel { position: relative; }
-.is-h { scrollbar-width: none; --k: clamp(1px, 100vh / 900, 3px); }
+.is-h { scrollbar-width: none; overscroll-behavior: none; --k: clamp(1px, 100vh / 900, 3px); }
 .is-h::-webkit-scrollbar { display: none; }
 .is-h .viewport { position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; }
 .is-h .track { position: relative; display: flex; width: max-content; height: 100%; will-change: transform; }
