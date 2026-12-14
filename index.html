@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<!--
+  Célian Hamon · portfolio (horizontal layout, FR / EN)
+  ------------------------------------------------------------
+  Every visible text exists twice, side by side:
+    <span lang="fr">…</span><span lang="en">…</span>
+  The page shows the language set on <html lang>, chosen from the
+  visitor's browser and switchable with the FR / EN button.
+  Colors and fonts live at the top of css/style.css.
+-->
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Célian Hamon — Développeur Full-Stack</title>
+  <meta name="description" content="Célian Hamon, développeur full-stack à Rouen : microservices de paiement Symfony, React / TypeScript, reporting BigQuery. Full-stack developer working on payment software.">
+  <script>
+    /* Pick language and layout before first paint; js/main.js keeps them in sync. */
+    (function () {
+      var d = document.documentElement, l;
+      try { l = localStorage.getItem('lang'); } catch (e) {}
+      if (l !== 'fr' && l !== 'en') l = /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en';
+      d.lang = l;
+      d.className = 'js' + (matchMedia('(min-width: 761px) and (min-height: 500px)').matches ? ' is-h' : '');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121214'/%3E%3Cpath d='M9 7h14v18H9zM9 16h14M16 7v18M9 11.5h14M9 20.5h14' fill='none' stroke='%23FF2D87' stroke-width='1.6'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M1.5 8h12.5M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 1.5v12.5M3.5 9.5 8 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M14.5 8H2M6.5 3.5 2 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+</svg>
+
+<a class="skip" href="#about"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+<header class="site-header">
+  <a class="wordmark" href="#home">Célian Hamon</a>
+  <a class="mark" href="#home" aria-label="Retour au début">
+    <!-- a sash window: four panes, two sashes -->
+    <svg viewBox="0 0 30 34" aria-hidden="true"><path d="M3 3h24v28H3zM3 17h24M15 3v28M3 10h24M3 24h24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 32.5h28" stroke="currentColor" stroke-width="2.4"/></svg>
+  </a>
+  <div class="head-right">
+    <button class="lang-btn" type="button" aria-label="Switch to English"><span data-l="fr">FR</span><span data-l="en">EN</span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-label">Menu</span>
+      <span class="circle" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Sections" aria-hidden="true" inert>
+  <ol class="menu-list">
+    <li><a href="#home"><span class="n">01</span><span class="t"><span lang="fr">Accueil</span><span lang="en">Home</span></span></a></li>
+    <li><a href="#about"><span class="n">02</span><span class="t"><span lang="fr">À propos</span><span lang="en">About</span></span></a></li>
+    <li><a href="#work"><span class="n">03</span><span class="t"><span lang="fr">Projets</span><span lang="en">Projects</span></span></a></li>
+    <li><a href="#experience"><span class="n">04</span><span class="t"><span lang="fr">Parcours</span><span lang="en">Experience</span></span></a></li>
+    <li><a href="#skills"><span class="n">05</span><span class="t"><span lang="fr">Compétences</span><span lang="en">Toolkit</span></span></a></li>
+    <li><a href="#contact"><span class="n">06</span><span class="t">Contact</span></a></li>
+  </ol>
+  <div class="menu-aside">
+    <p class="eyebrow"><span lang="fr">Actuellement</span><span lang="en">Currently</span></p>
+    <p><span lang="fr">Développeur full-stack chez PayGreen / Lemonway, à Rouen. Ouvert à l'hybride à Paris.</span><span lang="en">Full-stack developer at PayGreen / Lemonway in Rouen, France. Open to hybrid work in Paris.</span></p>
+    <a class="link-line" href="mailto:hamoncelian@gmail.com">hamoncelian@gmail.com</a>
+  </div>
+</nav>
+
+<main class="scroller" id="scroller">
+  <div class="viewport">
+    <div class="track" id="track">
+
+      <!-- ===================== 01 · HERO ===================== -->
+      <section class="panel hero tone-dark" id="home" data-title="Home" data-title-fr="Accueil">
+        <div class="hero-copy">
+          <h1 class="hero-title d-xl">
+            <span class="l1 rv"><span lang="fr">Des</span><span lang="en">Building</span></span>
+            <span class="l2 rv"><span lang="fr">paiements</span><span lang="en">payments</span></span>
+            <span class="l3 rv"><span lang="fr">qui tiennent,</span><span lang="en">that hold</span></span>
+            <span class="l4 rv"><span lang="fr">même à</span><span lang="en">at peak</span></span>
+            <span class="l5 rv"><span lang="fr">midi.</span><span lang="en">hour.</span></span>
+          </h1>
+          <p class="hero-lede rv">
+            <span lang="fr">Je suis Célian Hamon, développeur full-stack à Rouen. Depuis cinq ans en alternance, je construis des logiciels de paiement en production chez PayGreen / Lemonway&nbsp;: microservices Symfony côté back, React / TypeScript côté front.</span>
+            <span lang="en">I'm Célian Hamon, a full-stack developer in Rouen, France. For five years on a work-study track, I've built payment software in production at PayGreen / Lemonway: Symfony microservices on the back end, React / TypeScript on the front.</span>
+          </p>
+          <a class="btn-arrow rv" href="#work"><span><span lang="fr">Voir les projets</span><span lang="en">See the work</span></span><span class="circle"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <div class="curtain" aria-hidden="true"></div>
+      </section>
+
+      <!-- ===================== COLLAGE (illustrations, sample data) ===================== -->
+      <section class="panel collage tone-light" aria-hidden="true">
+        <div class="block pop-block"></div>
+        <div class="block bold-block textile kilim par" data-speed="0.05"></div>
+
+        <figure class="c-main par" data-speed="-0.035">
+          <div class="mock mock-browser">
+            <div class="mock-bar"><i></i><i></i><i></i><span>back-office / transactions</span><em class="demo">données fictives</em></div>
+            <div class="mock-body dash">
+              <div class="dash-side"><b>bo</b><i></i><i class="on"></i><i></i><i></i><i></i></div>
+              <div class="dash-main">
+                <div class="dash-top"><span>Transactions</span><em>Aujourd'hui</em></div>
+                <div class="dash-cards">
+                  <div><small>Volume</small><b>48 210 €</b></div>
+                  <div><small>Paiements</small><b>1 284</b></div>
+                  <div><small>Remboursés</small><b>12</b></div>
+                </div>
+                <div class="dash-chart"><i style="--h:22%"></i><i style="--h:30%"></i><i style="--h:41%"></i><i style="--h:56%"></i><i style="--h:94%"></i><i style="--h:88%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:47%"></i><i style="--h:58%"></i><i style="--h:71%"></i><i class="now" style="--h:63%"></i></div>
+                <div class="dash-rows">
+                  <div><span>pay_8f3a · Capturé</span><b>+42,00 €</b></div>
+                  <div><span>pay_77d2 · Capture partielle</span><b>+60,00 €</b></div>
+                  <div><span>pay_c2b9 · Refusé</span><b>12,90 €</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="c-phone par" data-speed="0.09">
+          <div class="mock-phone">
+            <div class="phone-screen checkout">
+              <p class="ph-top">Paiement sécurisé</p>
+              <p class="co-amount">42,00 €</p>
+              <span class="co-field focus">Numéro de carte</span>
+              <div class="co-row"><span class="co-field">MM / AA</span><span class="co-field">CVC</span></div>
+              <span class="co-pay">Payer 42,00 €</span>
+              <p class="co-safe">données fictives</p>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="c-code code-card par" data-speed="0.14">
+<pre class="mock mock-code"><code><span class="a">#[AsMessageHandler]</span>
+<span class="k">final class</span> <span class="f">CapturePayment</span>
+{
+    <span class="k">public function</span> <span class="f">__invoke</span>(Authorized $e)
+    {
+        $this-&gt;psp-&gt;capture($e-&gt;id, $e-&gt;amount);
+    }
+}</code></pre>
+        </figure>
+
+        <p class="hand c-note"><span lang="fr">fig. i&nbsp;: le back-office marchand</span><span lang="en">fig. i: the merchant back-office</span></p>
+      </section>
+
+      <!-- ===================== 02 · ABOUT ===================== -->
+      <section class="panel about tone-light" id="about" data-title="About" data-title-fr="À propos">
+        <div class="about-copy">
+          <p class="eyebrow rv"><span lang="fr">À propos</span><span lang="en">About</span></p>
+          <h2 class="d-lg rv"><span lang="fr">Du back<br><em>au</em> front</span><span lang="en">Back end<br><em>to</em> front</span></h2>
+          <p class="rv">
+            <span lang="fr">J'interviens sur les microservices de paiement Symfony, qui traitent des centaines de milliers de transactions par jour, comme sur le front React / TypeScript&nbsp;: back-office marchand, page de paiement, accessibilité.</span>
+            <span lang="en">I work on the Symfony payment microservices that process hundreds of thousands of transactions a day, and on the React / TypeScript front end: merchant back-office, checkout page, accessibility.</span>
+          </p>
+          <p class="rv">
+            <span lang="fr">Je construis aussi le reporting de paiement sur ces données (BigQuery, Looker Studio, Apache Superset). Anglais C1, habitué aux équipes internationales depuis mon passage chez Engie.</span>
+            <span lang="en">I also build payment reporting on that data with BigQuery, Looker Studio and Apache Superset. Fluent English (C1), used to international teams since my time at Engie.</span>
+          </p>
+          <ul class="facts rv">
+            <li><b>5</b><span lang="fr">ans d'expérience</span><span lang="en">years of experience</span></li>
+            <li><b>100k+</b><span lang="fr">transactions / jour</span><span lang="en">transactions a day</span></li>
+            <li><b>955</b><span>TOEIC / 990</span></li>
+          </ul>
+          <a class="btn-arrow rv" href="#experience"><span><span lang="fr">Lire le parcours</span><span lang="en">Read the résumé</span></span><span class="circle"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <div class="about-visual">
+          <figure class="portrait textile damask par" data-speed="0.03">
+            <!-- To use a photo: <img src="img/portrait.jpg" alt="Célian Hamon"> -->
+            <span class="monogram" aria-hidden="true">C<em>H</em></span>
+            <figcaption>Portrait</figcaption>
+          </figure>
+          <blockquote class="quote-card par" data-speed="0.1">
+            <p><span lang="fr">«&nbsp;Dix ans de tir sportif, du TouchDesigner, du Blender, et des maraudes le soir.&nbsp;»</span><span lang="en">“Ten years of sport shooting, TouchDesigner, Blender, and evening street outreach.”</span></p>
+            <span><span lang="fr">Hors écran</span><span lang="en">Off screen</span></span>
+          </blockquote>
+          <p class="hand about-hand" aria-hidden="true"><span lang="fr">relire · tester · documenter</span><span lang="en">review · test · document</span></p>
+        </div>
+      </section>
+
+      <!-- ===================== 03 · PROJECT INDEX ===================== -->
+      <section class="panel works tone-light" id="work" data-title="Projects" data-title-fr="Projets">
+        <div class="curtain curtain--slim" aria-hidden="true"></div>
+        <div class="works-intro">
+          <p class="eyebrow rv"><span lang="fr">Travaux choisis · 2021 à aujourd'hui</span><span lang="en">Selected work · 2021 to today</span></p>
+          <h2 class="d-lg rv"><span lang="fr"><em>les</em> Projets<br>&amp; Systèmes<br><em>de</em> Célian Hamon</span><span lang="en"><em>the</em> Projects<br>&amp; Systems<br><em>of</em> Célian Hamon</span></h2>
+          <p class="rv">
+            <span lang="fr">Quatre projets en production, présentés par leur contexte et leur stack (le code est propriétaire), puis quelques projets personnels open source.</span>
+            <span lang="en">Four production projects, shown through their context and stack (the code is proprietary), then a few open-source side projects.</span>
+          </p>
+          <a class="btn-arrow rv" href="#flows"><span><span lang="fr">Commencer la visite</span><span lang="en">Begin the tour</span></span><span class="circle"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <ol class="works-list">
+          <li><a href="#flows"><span class="n">01</span><span class="t"><span lang="fr">Flux de paiement</span><span lang="en">Payment flows</span></span><span class="m">Symfony · Kafka</span></a></li>
+          <li><a href="#backoffice"><span class="n">02</span><span class="t"><span lang="fr">Back-office marchand</span><span lang="en">Merchant back-office</span></span><span class="m">React · TypeScript</span></a></li>
+          <li><a href="#reporting"><span class="n">03</span><span class="t"><span lang="fr">Reporting paiement</span><span lang="en">Payment reporting</span></span><span class="m">BigQuery · Superset</span></a></li>
+          <li><a href="#common-api"><span class="n">04</span><span class="t">Common API</span><span class="m">Java · Spring Boot</span></a></li>
+          <li class="dim"><a href="https://github.com/celian-hamon/lol-cast-overlay" target="_blank" rel="noopener"><span class="n">05</span><span class="t">LoL Cast Overlay</span><span class="m">JavaScript · OBS <svg class="i"><use href="#i-ext"/></svg></span></a></li>
+          <li class="dim"><a href="https://github.com/celian-hamon/apple-music-rpc" target="_blank" rel="noopener"><span class="n">06</span><span class="t">Apple Music RPC</span><span class="m">Go · Discord <svg class="i"><use href="#i-ext"/></svg></span></a></li>
+          <li class="dim"><a href="https://github.com/celian-hamon" target="_blank" rel="noopener"><span class="n">07</span><span class="t"><span lang="fr">Et le reste</span><span lang="en">And the rest</span></span><span class="m">GitHub <svg class="i"><use href="#i-ext"/></svg></span></a></li>
+        </ol>
+      </section>
+
+      <!-- ===================== PROJECT 01 · PAYMENT FLOWS ===================== -->
+      <article class="panel project tone-bold" id="flows" data-title="Payment flows" data-title-fr="Flux de paiement">
+        <div class="proj-copy">
+          <p class="proj-count rv">01 <span>/ 04</span></p>
+          <p class="eyebrow rv"><span lang="fr">PayGreen / Lemonway · depuis 2022</span><span lang="en">PayGreen / Lemonway · since 2022</span></p>
+          <h3 class="d-lg rv"><span lang="fr">Flux de <em>paiement</em></span><span lang="en">Payment <em>flows</em></span></h3>
+          <p class="proj-sub rv"><span lang="fr">Les microservices Symfony au cœur d'une plateforme de paiement.</span><span lang="en">The Symfony microservices at the heart of a payment platform.</span></p>
+          <p class="proj-desc rv">
+            <span lang="fr">Des centaines de milliers de transactions par jour, avec des pics le midi et lors des lancements de billetterie. Autorisation, capture et capture partielle, traitements asynchrones orientés événements avec Kafka, là où la cohérence des données entre services est critique.</span>
+            <span lang="en">Hundreds of thousands of transactions a day, peaking at lunchtime and during ticketing launches. Authorisation, capture and partial capture, with event-driven asynchronous processing on Kafka, where data consistency between services is critical.</span>
+          </p>
+          <dl class="proj-meta rv">
+            <div><dt><span lang="fr">Rôle</span><span lang="en">Role</span></dt><dd><span lang="fr">Développeur full-stack (alternance)</span><span lang="en">Full-stack developer (work-study)</span></dd></div>
+            <div><dt>Stack</dt><dd><ul class="tags"><li>PHP</li><li>Symfony</li><li>Kafka</li><li>PostgreSQL</li><li>Kubernetes</li></ul></dd></div>
+          </dl>
+          <div class="proj-links rv">
+            <a class="btn-arrow" href="#experience"><span><span lang="fr">Voir le parcours</span><span lang="en">See experience</span></span><span class="circle"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+        <div class="proj-visual v-flow" aria-hidden="true">
+          <div class="tv-block textile kilim par" data-speed="0.04"></div>
+          <div class="mock mock-term par" data-speed="-0.03">
+            <div class="mock-bar"><i></i><i></i><i></i><span>payments: messenger:consume</span><em class="demo">données fictives</em></div>
+<pre><code><span class="p">$</span> bin/console messenger:consume payments
+<span class="c">[12:00:01]</span> <span class="k">payment.authorized</span>       <span class="n">pay_8f3a</span>  <span class="s">42,00 €</span>  <span class="p">✓</span>  31 ms
+<span class="c">[12:00:01]</span> <span class="k">payment.captured</span>         <span class="n">pay_8f3a</span>  <span class="s">42,00 €</span>  <span class="p">✓</span>  18 ms
+<span class="c">[12:00:02]</span> <span class="k">payment.authorized</span>       <span class="n">pay_91c0</span>  <span class="s">18,50 €</span>  <span class="p">✓</span>  27 ms
+<span class="c">[12:00:02]</span> <span class="k">payment.partial_capture</span>  <span class="n">pay_77d2</span>  <span class="s">60,00 €</span>  <span class="p">✓</span>  22 ms
+<span class="c">[12:00:03]</span> <span class="k">payment.authorized</span>       <span class="n">pay_a41e</span>  <span class="s">95,00 €</span>  <span class="p">✓</span>  29 ms
+<span class="c">[12:00:03]</span> <span class="k">payment.captured</span>         <span class="n">pay_91c0</span>  <span class="s">18,50 €</span>  <span class="p">✓</span>  16 ms
+<span class="c">[12:00:04]</span> <span class="k">payment.refused</span>          <span class="n">pay_c2b9</span>  <span class="s">12,90 €</span>  <span class="x">✗</span>  issuer
+<span class="p">$</span> <span class="cursor"></span></code></pre>
+          </div>
+          <div class="stat par" data-speed="0.09"><b>100k+</b><span><span lang="fr">transactions par jour, pics à midi et en billetterie</span><span lang="en">transactions a day, peaking at lunch and ticket drops</span></span></div>
+        </div>
+      </article>
+
+      <!-- ===================== PROJECT 02 · MERCHANT BACK-OFFICE ===================== -->
+      <article class="panel project flip tone-dark" id="backoffice" data-title="Merchant back-office" data-title-fr="Back-office marchand">
+        <div class="proj-visual v-bo" aria-hidden="true">
+          <div class="tv-block textile damask par" data-speed="0.04"></div>
+          <div class="mock mock-browser par" data-speed="-0.03">
+            <div class="mock-bar"><i></i><i></i><i></i><span>back-office / pay_77d2</span><em class="demo">données fictives</em></div>
+            <div class="mock-body dash">
+              <div class="dash-side"><b>bo</b><i></i><i class="on"></i><i></i><i></i><i></i></div>
+              <div class="dash-main">
+                <div class="dash-top"><span>pay_77d2</span><em>Capture partielle</em></div>
+                <div class="steps"><span class="done">Autorisé</span><span class="done now">Capture partielle</span><span>Capture</span></div>
+                <div class="dash-cards">
+                  <div><small>Autorisé</small><b>120,00 €</b></div>
+                  <div><small>Capturé</small><b>60,00 €</b></div>
+                  <div><small>Restant</small><b>60,00 €</b></div>
+                </div>
+                <div class="dash-rows">
+                  <div><span>12:00:02 · payment.partial_capture</span><b>60,00 €</b></div>
+                  <div><span>11:58:40 · payment.authorized</span><b>120,00 €</b></div>
+                  <div><span>11:58:39 · checkout.submitted</span><b>—</b></div>
+                </div>
+                <div class="dash-actions"><span class="b-p">Capturer le reste</span><span class="b-s">Annuler</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-phone p-co par" data-speed="0.06">
+            <div class="phone-screen checkout">
+              <p class="ph-top">Paiement sécurisé</p>
+              <p class="co-amount">120,00 €</p>
+              <span class="co-field focus">Numéro de carte</span>
+              <div class="co-row"><span class="co-field">MM / AA</span><span class="co-field">CVC</span></div>
+              <span class="co-pay">Payer 120,00 €</span>
+              <p class="co-safe">données fictives</p>
+            </div>
+          </div>
+          <div class="stat word par" data-speed="0.09"><b>PCI DSS</b><span><span lang="fr">fonctionnalités livrées dans le périmètre CDE</span><span lang="en">features shipped inside the CDE scope</span></span></div>
+        </div>
+        <div class="proj-copy">
+          <p class="proj-count rv">02 <span>/ 04</span></p>
+          <p class="eyebrow rv"><span lang="fr">PayGreen / Lemonway · depuis 2022</span><span lang="en">PayGreen / Lemonway · since 2022</span></p>
+          <h3 class="d-lg rv"><span lang="fr">Back-office <em>marchand</em></span><span lang="en">Merchant <em>back-office</em></span></h3>
+          <p class="proj-sub rv"><span lang="fr">Le front des marchands, et la page de paiement de leurs clients.</span><span lang="en">The front end merchants use, and the checkout page their customers see.</span></p>
+          <p class="proj-desc rv">
+            <span lang="fr">Développement de fonctionnalités du back-office marchand et de la page de paiement client, dans le périmètre PCI DSS (CDE). Participation à la refonte accessibilité du front React.</span>
+            <span lang="en">Building features for the merchant back-office and the customer checkout page, inside PCI DSS scope (CDE). Part of the accessibility overhaul of the React front end.</span>
+          </p>
+          <dl class="proj-meta rv">
+            <div><dt><span lang="fr">Rôle</span><span lang="en">Role</span></dt><dd><span lang="fr">Développeur full-stack (alternance)</span><span lang="en">Full-stack developer (work-study)</span></dd></div>
+            <div><dt>Stack</dt><dd><ul class="tags"><li>React</li><li>TypeScript</li><li><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></li><li>PCI DSS</li></ul></dd></div>
+          </dl>
+          <div class="proj-links rv">
+            <a class="btn-arrow" href="#experience"><span><span lang="fr">Voir le parcours</span><span lang="en">See experience</span></span><span class="circle"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== PROJECT 03 · REPORTING ===================== -->
+      <article class="panel project tone-deep" id="reporting" data-title="Payment reporting" data-title-fr="Reporting paiement">
+        <div class="proj-copy">
+          <p class="proj-count rv">03 <span>/ 04</span></p>
+          <p class="eyebrow rv"><span lang="fr">PayGreen / Lemonway · depuis 2022</span><span lang="en">PayGreen / Lemonway · since 2022</span></p>
+          <h3 class="d-lg rv"><span lang="fr">Reporting <em>paiement</em></span><span lang="en">Payment <em>reporting</em></span></h3>
+          <p class="proj-sub rv"><span lang="fr">Des requêtes BigQuery aux tableaux de bord Superset.</span><span lang="en">From BigQuery queries to Superset dashboards.</span></p>
+          <p class="proj-desc rv">
+            <span lang="fr">Reporting de paiement en SQL BigQuery (CTE, window functions), tableaux de bord sous Looker Studio puis Apache Superset, et migrations de données de paiement.</span>
+            <span lang="en">Payment reporting in BigQuery SQL (CTEs, window functions), dashboards in Looker Studio and then Apache Superset, and payment data migrations.</span>
+          </p>
+          <dl class="proj-meta rv">
+            <div><dt><span lang="fr">Rôle</span><span lang="en">Role</span></dt><dd><span lang="fr">Développeur full-stack (alternance)</span><span lang="en">Full-stack developer (work-study)</span></dd></div>
+            <div><dt>Stack</dt><dd><ul class="tags"><li>BigQuery</li><li>SQL</li><li>Looker Studio</li><li>Apache Superset</li></ul></dd></div>
+          </dl>
+          <div class="proj-links rv">
+            <a class="btn-arrow" href="#experience"><span><span lang="fr">Voir le parcours</span><span lang="en">See experience</span></span><span class="circle"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+        <div class="proj-visual v-report" aria-hidden="true">
+          <div class="tv-block textile kilim par" data-speed="0.04"></div>
+          <div class="mock mock-browser par" data-speed="-0.03">
+            <div class="mock-bar"><i></i><i></i><i></i><span>superset / reporting-paiement</span><em class="demo">données fictives</em></div>
+            <div class="mock-body dash">
+              <div class="dash-side"><b>rp</b><i></i><i></i><i class="on"></i><i></i><i></i></div>
+              <div class="dash-main">
+                <div class="dash-top"><span>Volume capturé</span><em>30 derniers jours</em></div>
+                <div class="dash-cards">
+                  <div><small>Capturé</small><b>1,24 M€</b></div>
+                  <div><small>Panier moyen</small><b>38,60 €</b></div>
+                  <div><small>Remboursé</small><b>1,2 %</b></div>
+                </div>
+                <div class="dash-area">
+                  <svg viewBox="0 0 120 40" preserveAspectRatio="none"><path class="a" d="M0 31 10 29 20 30 30 25 40 27 50 21 60 24 70 17 80 19 90 12 100 15 110 8 120 10V40H0Z"/><path class="l" d="M0 31 10 29 20 30 30 25 40 27 50 21 60 24 70 17 80 19 90 12 100 15 110 8 120 10"/><path class="m" d="M0 30 10 29.5 20 29 30 27.5 40 27 50 25 60 24 70 21.5 80 20 90 17 100 15.5 110 12 120 11"/></svg>
+                </div>
+                <div class="dash-legend"><span class="l">Volume / jour</span><span class="m">Moyenne glissante 7 j</span></div>
+              </div>
+            </div>
+          </div>
+          <figure class="code-card par" data-speed="0.1">
+<pre class="mock mock-code"><code><span class="k">WITH</span> daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">DATE</span>(captured_at) <span class="k">AS</span> day,
+         <span class="f">SUM</span>(amount) <span class="k">AS</span> volume
+  <span class="k">FROM</span> payments
+  <span class="k">GROUP BY</span> day
+)
+<span class="k">SELECT</span> day, volume,
+  <span class="f">AVG</span>(volume) <span class="k">OVER</span> (
+    <span class="k">ORDER BY</span> day
+    <span class="k">ROWS</span> 6 <span class="k">PRECEDING</span>
+  ) <span class="k">AS</span> rolling_7d
+<span class="k">FROM</span> daily;</code></pre>
+          </figure>
+          <div class="stat word par" data-speed="0.09"><b>BigQuery</b><span><span lang="fr">CTE et window functions, puis Looker Studio et Superset</span><span lang="en">CTEs and window functions, then Looker Studio and Superset</span></span></div>
+        </div>
+      </article>
+
+      <!-- ===================== PROJECT 04 · COMMON API ===================== -->
+      <article class="panel project flip tone-pop" id="common-api" data-title="Common API" data-title-fr="Common API">
+        <div class="proj-visual v-api" aria-hidden="true">
+          <div class="tv-block textile damask par" data-speed="0.04"></div>
+          <div class="mock mock-term par" data-speed="-0.03">
+            <div class="mock-bar"><i></i><i></i><i></i><span>~/common-api</span><em class="demo">données fictives</em></div>
+<pre><code><span class="p">$</span> curl -s https://gateway.example/common/v1/sites/0042 \
+    -H <span class="s">"KeyId: ••••••••"</span>
+{
+  <span class="k">"id"</span>: <span class="s">"0042"</span>,
+  <span class="k">"name"</span>: <span class="s">"Site de démonstration"</span>,
+  <span class="k">"status"</span>: <span class="s">"active"</span>,
+  <span class="k">"source"</span>: <span class="s">"common-api"</span>,
+  <span class="k">"via"</span>: <span class="s">"axway-gateway"</span>
+}
+<span class="p">$</span> <span class="cursor"></span></code></pre>
+          </div>
+          <figure class="code-card par" data-speed="0.1">
+<pre class="mock mock-code"><code><span class="a">@RestController</span>
+<span class="a">@RequestMapping</span>(<span class="s">"/common/v1/sites"</span>)
+<span class="k">class</span> <span class="f">SiteController</span> {
+
+  <span class="a">@GetMapping</span>(<span class="s">"/{id}"</span>)
+  Site <span class="f">get</span>(<span class="a">@PathVariable</span> String id) {
+    <span class="k">return</span> sites.byId(id);
+  }
+}</code></pre>
+          </figure>
+          <div class="stat word par" data-speed="0.09"><b>Axway</b><span><span lang="fr">la passerelle d'API du groupe, sur AWS</span><span lang="en">the group's API gateway, on AWS</span></span></div>
+        </div>
+        <div class="proj-copy">
+          <p class="proj-count rv">04 <span>/ 04</span></p>
+          <p class="eyebrow rv"><span lang="fr">Engie, pôle Data · 2021 à 2022</span><span lang="en">Engie, Data division · 2021 to 2022</span></p>
+          <h3 class="d-lg rv">Common <em>API</em></h3>
+          <p class="proj-sub rv"><span lang="fr">Centraliser et exposer les API du groupe Engie.</span><span lang="en">Centralising and exposing the Engie group's APIs.</span></p>
+          <p class="proj-desc rv">
+            <span lang="fr">Développement de services Java / Spring Boot pour le programme Common API, qui centralise et expose les API du groupe via la passerelle Axway sur AWS. Travail en équipes internationales, en environnement Agile.</span>
+            <span lang="en">Java / Spring Boot services for the Common API programme, which centralises and exposes the group's APIs through the Axway gateway on AWS. Worked in international teams, in an Agile setup.</span>
+          </p>
+          <dl class="proj-meta rv">
+            <div><dt><span lang="fr">Rôle</span><span lang="en">Role</span></dt><dd><span lang="fr">Développeur backend (alternance)</span><span lang="en">Back-end developer (work-study)</span></dd></div>
+            <div><dt>Stack</dt><dd><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Axway</li><li>AWS</li></ul></dd></div>
+          </dl>
+          <div class="proj-links rv">
+            <a class="btn-arrow" href="#experience"><span><span lang="fr">Voir le parcours</span><span lang="en">See experience</span></span><span class="circle"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== 04 · EXPERIENCE ===================== -->
+      <section class="panel exp tone-light" id="experience" data-title="Experience" data-title-fr="Parcours">
+        <div class="exp-head tone-bold">
+          <p class="eyebrow rv"><span lang="fr">CV · Parcours</span><span lang="en">Résumé · Experience</span></p>
+          <h2 class="d-xl rv"><span lang="fr">Cinq ans<br><em>en</em> Production</span><span lang="en">Five years<br><em>in</em> Production</span></h2>
+          <p class="rv">
+            <span lang="fr">En alternance depuis 2021&nbsp;: d'abord sur les API du groupe Engie, puis sur une plateforme de paiement en production, de Kafka à la page de paiement.</span>
+            <span lang="en">On a work-study track since 2021: first on the Engie group's APIs, then on a payment platform in production, from Kafka to the checkout page.</span>
+          </p>
+          <a class="btn-arrow rv" href="CV_Celian_Hamon_FR.pdf" download><span><span lang="fr">Télécharger le CV (PDF)</span><span lang="en">Download CV (PDF, French)</span></span><span class="circle"><svg class="i"><use href="#i-down"/></svg></span></a>
+        </div>
+        <ol class="timeline">
+          <li class="job job--wide rv">
+            <p class="job-years"><span lang="fr">Depuis <em>2022</em></span><span lang="en">Since <em>2022</em></span></p>
+            <h3 class="job-role"><span lang="fr">Développeur Full-Stack (alternance)</span><span lang="en">Full-Stack Developer (work-study)</span></h3>
+            <p class="eyebrow">PayGreen / Lemonway · Rouen</p>
+            <ul class="job-points">
+              <li><span lang="fr">Microservices de paiement Symfony&nbsp;: des centaines de milliers de transactions par jour, avec des pics le midi et lors des lancements de billetterie.</span><span lang="en">Symfony payment microservices handling hundreds of thousands of transactions a day, peaking at lunchtime and during ticketing launches.</span></li>
+              <li><span lang="fr">Flux d'autorisation, de capture et de capture partielle&nbsp;; traitements asynchrones orientés événements avec Kafka.</span><span lang="en">Authorisation, capture and partial-capture flows; event-driven asynchronous processing with Kafka.</span></li>
+              <li><span lang="fr">Back-office marchand et page de paiement en React / TypeScript, dans le périmètre PCI DSS (CDE)&nbsp;; refonte accessibilité.</span><span lang="en">Merchant back-office and checkout page in React / TypeScript, inside PCI DSS scope (CDE); accessibility overhaul.</span></li>
+              <li><span lang="fr">Reporting BigQuery, Looker Studio puis Superset&nbsp;; déploiement Kubernetes (GCP) via ArgoCD et GitOps&nbsp;; revue de code et documentation.</span><span lang="en">BigQuery reporting, Looker Studio then Superset; Kubernetes (GCP) deploys via ArgoCD and GitOps; code review and documentation.</span></li>
+            </ul>
+          </li>
+          <li class="job rv">
+            <p class="job-years">2021 – 2022</p>
+            <h3 class="job-role"><span lang="fr">Développeur Backend (alternance)</span><span lang="en">Back-End Developer (work-study)</span></h3>
+            <p class="eyebrow"><span lang="fr">Engie, pôle Data · Courbevoie</span><span lang="en">Engie, Data division · Courbevoie</span></p>
+            <ul class="job-points">
+              <li><span lang="fr">Services Java / Spring Boot pour le programme Common API, qui centralise et expose les API du groupe via la passerelle Axway sur AWS.</span><span lang="en">Java / Spring Boot services for the Common API programme, which centralises and exposes the group's APIs through the Axway gateway on AWS.</span></li>
+              <li><span lang="fr">Travail en équipes internationales, en environnement Agile.</span><span lang="en">Worked in international teams, in an Agile setup.</span></li>
+            </ul>
+          </li>
+          <li class="job rv">
+            <p class="job-years">2021 – 2026</p>
+            <h3 class="job-role"><span lang="fr">Manager en Architecture et Applications Logicielles des SI (MALSI)</span><span lang="en">Software Architecture &amp; Applications Manager (MALSI)</span></h3>
+            <p class="eyebrow">CESI École d'Ingénieurs · Rouen</p>
+            <ul class="job-points">
+              <li><span lang="fr">Titre RNCP de niveau 7 (Bac+5), en alternance.</span><span lang="en">RNCP level 7 qualification (Master's level), on a work-study track.</span></li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===================== 05 · TOOLKIT ===================== -->
+      <section class="panel skills tone-pop" id="skills" data-title="Toolkit" data-title-fr="Compétences">
+        <div class="skills-head">
+          <p class="eyebrow rv"><span lang="fr">CV · Compétences</span><span lang="en">Résumé · Toolkit</span></p>
+          <h2 class="d-lg rv"><span lang="fr"><em>les</em> Outils<br><em>du</em> Métier</span><span lang="en"><em>the</em> Tools<br><em>of the</em> Trade</span></h2>
+          <p class="rv"><span lang="fr">Ce que j'utilise en production, côté back, front, données et infra.</span><span lang="en">What I use in production, across back end, front end, data and infrastructure.</span></p>
+        </div>
+        <div class="skill-groups">
+          <div class="group rv">
+            <p class="group-n">01</p>
+            <h3 class="eyebrow">Backend</h3>
+            <ul><li>PHP · Symfony</li><li>Node.js · NestJS</li><li>Java · Spring Boot</li><li>Go · Python</li><li>API REST</li></ul>
+          </div>
+          <div class="group rv">
+            <p class="group-n">02</p>
+            <h3 class="eyebrow">Frontend</h3>
+            <ul><li>TypeScript · JS</li><li>React · Next.js</li><li>Vue · Nuxt</li><li>HTML · CSS</li><li><span lang="fr">Accessibilité web</span><span lang="en">Web accessibility</span></li></ul>
+          </div>
+          <div class="group rv">
+            <p class="group-n">03</p>
+            <h3 class="eyebrow"><span lang="fr">Données &amp; messaging</span><span lang="en">Data &amp; messaging</span></h3>
+            <ul><li>PostgreSQL · MySQL</li><li>BigQuery</li><li>Looker Studio</li><li>Apache Superset</li><li>Kafka · Mercure</li></ul>
+          </div>
+          <div class="group rv">
+            <p class="group-n">04</p>
+            <h3 class="eyebrow">Cloud &amp; DevOps</h3>
+            <ul><li>Kubernetes · Docker</li><li>ArgoCD · GitOps</li><li>GitHub Actions</li><li>GCP · AWS</li><li>Scaleway</li></ul>
+          </div>
+          <div class="group rv">
+            <p class="group-n">05</p>
+            <h3 class="eyebrow"><span lang="fr">Méthodes</span><span lang="en">Practice</span></h3>
+            <ul><li><span lang="fr">Revue de code</span><span lang="en">Code review</span></li><li>Agile · Scrum</li><li><span lang="fr">Doc technique</span><span lang="en">Technical writing</span></li><li>PCI DSS</li><li><span lang="fr">Dév. assisté par IA</span><span lang="en">AI-assisted dev</span></li></ul>
+          </div>
+        </div>
+        <aside class="edu-card tone-deep textile-edge rv">
+          <p class="eyebrow"><span lang="fr">Langues &amp; à-côtés</span><span lang="en">Languages &amp; beyond</span></p>
+          <dl>
+            <div><dt>C1</dt><dd><span lang="fr">Anglais</span><span lang="en">English</span><span class="sub"><span lang="fr">TOEIC 955/990, dont 495/495 en compréhension orale</span><span lang="en">TOEIC 955/990, including 495/495 in listening</span></span></dd></div>
+            <div><dt>FR</dt><dd><span lang="fr">Français</span><span lang="en">French</span><span class="sub"><span lang="fr">Langue maternelle</span><span lang="en">Native speaker</span></span></dd></div>
+            <div><dt><span lang="fr">10 ans</span><span lang="en">10 yrs</span></dt><dd><span lang="fr">Tir sportif</span><span lang="en">Sport shooting</span><span class="sub"><span lang="fr">Championnats de France, Brevet Fédéral de Jeune Encadrant</span><span lang="en">French Championships, federal youth instructor certificate</span></span></dd></div>
+            <div><dt>3D</dt><dd><span lang="fr">Création numérique</span><span lang="en">Digital art</span><span class="sub">TouchDesigner, Blender</span></dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <!-- ===================== 06 · CONTACT ===================== -->
+      <section class="panel contact tone-dark" id="contact" data-title="Contact" data-title-fr="Contact">
+        <div class="contact-copy">
+          <p class="eyebrow rv"><span lang="fr">Me contacter</span><span lang="en">Get in touch</span></p>
+          <h2 class="d-xl rv"><span lang="fr">Un projet<br>en tête&nbsp;?<br><em>parlons-en</em></span><span lang="en">Got a project<br>in mind?<br><em>let's talk</em></span></h2>
+          <a class="btn-arrow rv" href="mailto:hamoncelian@gmail.com"><span><span lang="fr">M'écrire</span><span lang="en">Write to me</span></span><span class="circle"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <dl class="contact-table rv">
+          <div><dt>E-mail</dt><dd><a href="mailto:hamoncelian@gmail.com">hamoncelian@gmail.com</a></dd></div>
+          <div><dt><span lang="fr">Basé à</span><span lang="en">Based in</span></dt><dd>Rouen, France<br><span lang="fr">Ouvert à l'hybride à Paris</span><span lang="en">Open to hybrid in Paris</span></dd></div>
+          <div><dt><span lang="fr">Ailleurs</span><span lang="en">Elsewhere</span></dt><dd><a href="https://github.com/celian-hamon" target="_blank" rel="noopener">GitHub <svg class="i"><use href="#i-ext"/></svg></a><a href="https://www.linkedin.com/in/celian-hamon/" target="_blank" rel="noopener">LinkedIn <svg class="i"><use href="#i-ext"/></svg></a></dd></div>
+          <div><dt><span lang="fr">Langues</span><span lang="en">Languages</span></dt><dd><span lang="fr">Français, anglais C1</span><span lang="en">French, English (C1)</span></dd></div>
+        </dl>
+        <footer class="site-foot">
+          <ul>
+            <li><a href="#home"><span lang="fr">Accueil</span><span lang="en">Home</span></a></li>
+            <li><a href="#about"><span lang="fr">À propos</span><span lang="en">About</span></a></li>
+            <li><a href="#work"><span lang="fr">Projets</span><span lang="en">Projects</span></a></li>
+            <li><a href="#experience"><span lang="fr">Parcours</span><span lang="en">Experience</span></a></li>
+            <li><a href="#skills"><span lang="fr">Compétences</span><span lang="en">Toolkit</span></a></li>
+          </ul>
+          <p><span lang="fr">© 2026 Célian Hamon. Fait main, à lire de côté.</span><span lang="en">© 2026 Célian Hamon. Built by hand, best read sideways.</span></p>
+          <a class="btn-arrow back" href="#home"><span class="circle"><svg class="i"><use href="#i-back"/></svg></span><span><span lang="fr">Retour au début</span><span lang="en">Back to the start</span></span></a>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<div class="hud" aria-hidden="true">
+  <span class="hud-count">01 / 10</span>
+  <span class="hud-title">Accueil</span>
+  <span class="hud-bar"><i></i></span>
+  <span class="hud-hint"><span lang="fr">Défiler</span><span lang="en">Scroll</span> <svg class="i"><use href="#i-arrow"/></svg></span>
+</div>
+
+<script src="js/main.js?v=5"></script>
+</body>
+</html>
